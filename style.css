@@ -1,0 +1,535 @@
+:root {
+  --bg-dark: #07050a;
+  --bg-surface: rgba(22, 13, 24, 0.85);
+  --crimson: #e11d48;
+  --crimson-glow: rgba(225, 29, 72, 0.35);
+  --gold: #f59e0b;
+  --gold-soft: #fde68a;
+  --emerald: #10b981;
+  --text-main: #fff1f2;
+  --text-muted: #cbd5e1;
+  --border-glass: rgba(255, 255, 255, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+#romance-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* شريط التنقل العلوي */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(7, 5, 10, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.nav-brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #fda4af;
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 650px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+.nav-music-btn {
+  background: rgba(225, 29, 72, 0.18);
+  color: #fda4af;
+  border: 1px solid rgba(225, 29, 72, 0.4);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* الهيرو سيكشن (شاشة كاملة) */
+.hero-section {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  background: radial-gradient(circle at center, rgba(225, 29, 72, 0.22), transparent 68%);
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.pill-badge {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--gold-soft);
+  padding: 7px 20px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.main-title {
+  font-size: 2.7rem;
+  font-weight: 900;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.main-title span {
+  background: linear-gradient(to left, #fda4af, var(--gold-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto 28px;
+}
+
+.hero-btns {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.heartbeat-meter {
+  margin-top: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+}
+
+.heart-icon-pulse {
+  font-size: 1.3rem;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.28); }
+  50% { transform: scale(1.05); }
+  75% { transform: scale(1.22); }
+}
+
+/* حاوية الأقسام */
+.main-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 18px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sub-tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.section-head h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #ffe4e6;
+  margin-bottom: 8px;
+}
+
+.section-head p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* بطاقات الحب */
+.love-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .love-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-title {
+    font-size: 2rem;
+  }
+}
+
+.love-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 22px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.love-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+.card-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 8px;
+}
+
+.love-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--gold-soft);
+}
+
+.love-card p {
+  color: #e2e8f0;
+  font-size: 0.98rem;
+}
+
+/* خريطة المستقبل (Timeline) */
+.timeline {
+  position: relative;
+  border-right: 2px solid rgba(245, 158, 11, 0.35);
+  padding-right: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  padding: 22px 24px;
+}
+
+.t-dot {
+  position: absolute;
+  right: -42px;
+  top: 22px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #07050a;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+}
+
+.t-content h3 {
+  font-size: 1.18rem;
+  color: #fda4af;
+  margin-bottom: 6px;
+}
+
+/* عهود الحب */
+.vows-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .vows-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vow-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 24px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vow-card:hover {
+  border-color: var(--gold);
+  background: rgba(245, 158, 11, 0.09);
+  transform: translateY(-3px);
+}
+
+.vow-card span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.vow-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.vow-card small {
+  color: var(--text-muted);
+}
+
+.vow-display {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(225, 29, 72, 0.14);
+  border: 1px solid rgba(225, 29, 72, 0.4);
+  text-align: center;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffe4e6;
+}
+
+/* مولد رسائل العشق والدعاء */
+.dual-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .dual-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.emerald-tint {
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.quote-screen {
+  font-family: 'Amiri', serif;
+  font-size: 1.35rem;
+  line-height: 1.9;
+  background: rgba(7, 5, 10, 0.65);
+  padding: 20px;
+  border-radius: 16px;
+  margin: 14px 0;
+  min-height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fef3c7;
+}
+
+/* الرسالة الطويلة */
+.royal-letter-box {
+  background: linear-gradient(145deg, rgba(225, 29, 72, 0.12), var(--bg-surface));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 26px;
+  padding: 38px 30px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.letter-ribbon {
+  display: inline-block;
+  color: var(--gold-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.royal-letter-box h2 {
+  font-size: 1.7rem;
+  margin-bottom: 18px;
+  color: #fda4af;
+}
+
+.letter-body p {
+  font-family: 'Amiri', serif;
+  font-size: 1.42rem;
+  line-height: 2.05;
+  color: #fff1f2;
+  margin-bottom: 16px;
+}
+
+.letter-closing {
+  color: var(--gold-soft) !important;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+/* الأزرار */
+a, button {
+  font-family: 'Cairo', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-crimson {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+  box-shadow: 0 8px 24px var(--crimson-glow);
+}
+
+.btn-crimson:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #042f2e;
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid var(--border-glass);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.full-w {
+  width: 100%;
+}
+
+/* الختام */
+.final-section {
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 26px;
+  padding: 36px 24px;
+}
+
+.final-section h2 {
+  font-size: 1.65rem;
+  margin-bottom: 8px;
+}
+
+.final-section p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.btn-gold-big {
+  background: linear-gradient(135deg, #f59e0b, #fb7185);
+  color: #07050a;
+  font-size: 1.1rem;
+  padding: 15px 28px;
+}
+
+.forever-celebration {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.wa-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.btn-wa {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.hidden {
+  display: none;
+}
+
+/* أنيميشن الظهور عند السكرول */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: all 0.7s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
